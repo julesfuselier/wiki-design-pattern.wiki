@@ -273,7 +273,7 @@ public class ManMadeSatellite implements Celestial {
 
 ```
 
-Pour finir, la classe CelestialFactory crée une instance des 3 classes précedentes (en fonction d'une String passée en paramètre) : 
+Pour finir, la classe CelestialFactory crée une instance des 3 classes précédentes (en fonction d'une String passée en paramètre) : 
 ```java
 
 ```
