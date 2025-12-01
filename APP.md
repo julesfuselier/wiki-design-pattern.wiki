@@ -222,16 +222,21 @@ Le modèle de conception Composite est une façon de résoudre les problèmes li
 
 ## Fabrique Abstraite
 ### Introduction
-Le modèle de conception **Fabrique Abstraite** permet de ne pas avoir à modifier tout votre code lorsque vous décider de changer la façon de créer un objet. Il permet de créer un objet sans avoir à spécifier la classe exacte de l'objet. Pour cela, nous créons une interface (ou classe abstraite) pour définir une méthode de création qui est implémentée par les sous-classes pour créer des objets de différentes classes. Ainsi, le Factory Method permet de créer des objets sans connaitre leur implémentation.
+Le modèle de conception **Fabrique Abstraite** permet de ne pas avoir à modifier tout votre code lorsque vous décider de changer la façon de créer un objet. Ce modèle de conception est utile lorsque :
+* La structure est indépendant de la création des objets qu'il utilise
+* La structure est capable de créer des objets d'une même famille (les sous-classes) 
 
-### Objectifs du modèle
+Il permet de créer un objet sans avoir à spécifier la classe exacte de l'objet. Pour cela, nous créons une interface (ou classe abstraite), et des sous-classes. L'interface définie une méthode de création qui est implémentée par les sous-classes pour créer des objets de différentes classes. Nous pouvons donc créer nos objets sans avoir à connaître l'implémentation.
 
 
 ### Structure du modèle
+* Interface qui créer des objets de différentes classes sans leurs implémentation
+* Sous-classes qui implémentent 
 
 
 ### Avantages
-
+* Permet de travailler sur un objet en même temps qu'un autre développeur implémente l'objet
+* Permet de changer l'implémentation d'un objet sans avoir à modifier la création de cet objet
 
 ### Inconvénients 
 
