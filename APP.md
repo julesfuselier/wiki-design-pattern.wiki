@@ -238,11 +238,45 @@ Il permet de créer un objet sans avoir à spécifier la classe exacte de l'obje
 * Permet de travailler sur un objet en même temps qu'un autre développeur implémente l'objet
 * Permet de changer l'implémentation d'un objet sans avoir à modifier la création de cet objet
 
-### Inconvénients 
-
 
 ### Exemple d'une implémentation en Java 
+Pour mieux comprendre ce modèle de conception, nous vous proposons l'implémentation d'une simple méthode (canHaveNaturalSatellite) retournant une String qui diffère selon la classe à laquelle appartient l'objet. <br>
+Pour cela, nous devons tout d'abord créer une interface (Celestial) qui contient la méthode sans l'implémenter : 
+```java
+public interface Celestial {
+    String canHaveNaturalSatellite();
+}
+```
 
+Ensuite, nous devons créer les classes qui implémentent l'interface (ici Planet, Star et ManMadeSatellite). Les classes implémentent l'interface d'une façon différente chacune : 
+```java 
+public class Planet implements Celestial {
+    @Override
+    public String canHaveNaturalSatellite() {
+        return "Une planete peut avoir des satellites naturels";
+    }
+}
+
+public class Star implements Celestial {
+    @Override
+    public String canHaveNaturalSatellite() {
+        return "Une étoile peut avoir des satellites naturels";
+    }
+}
+
+public class ManMadeSatellite implements Celestial {
+    @Override
+    public String canHaveNaturalSatellite() {
+        return "Un satellite construit par l'homme a très peu de chance d'avoir des satellites naturels";
+    }
+}
+
+```
+
+Pour finir, la classe CelestialFactory crée une instance des 3 classes précédentes (en fonction d'une String passée en paramètre) : 
+```java
+
+```
 
 ### Conclusion
 
