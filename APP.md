@@ -275,9 +275,42 @@ public class ManMadeSatellite implements Celestial {
 
 Pour finir, la classe CelestialFactory crée une instance des 3 classes précédentes (en fonction d'une String passée en paramètre) : 
 ```java
+public class CelestialFactory {
+    
+    public static Celestial getCelestial(String type) {
+        if (Objects.isNull(type)) {
+            return null;
+        }
+        
+        return switch (type.toUpperCase()) {
+            case "PLANET" -> new Planet();
+            case "STAR" -> new Star();
+            case "SATELLITE", "MANMADESATELLITE" -> new ManMadeSatellite();
+            default -> null;
+        };
+    }
+}
+```
 
+Ainsi, pour créer une instance d'une objet celeste (planet, star ou ManMadeSatellite) nous avons juste à appeler la méthode getCelestial() comme suit : 
+```java 
+Celestial planet = CelestialFactory.getCelestial("PLANET");
+System.out.println(planet.canHaveNaturalSatellite());
+
+Celestial star = CelestialFactory.getCelestial("STAR");
+System.out.println(star.canHaveNaturalSatellite());
+
+Celestial manMadeSatellite = CelestialFactory.getCelestial("STARLINK");
+System.out.println(manMadeSatellite.canHaveNaturalSatellite());
+```
+
+Cet exemple de code nous renverrait en console : 
+```
+Une planete peut avoir des satellites naturels
+Une étoile peut avoir des satellites naturels
+Un satellite construit par l'homme a très peu de chance d'avoir des satellites naturels
 ```
 
 ### Conclusion
-
+Ce design pattern nous permet de créer des objets en fonction de la situation, sans avoir à connaître à l'avance la classe de l'objet. Cela rend notre code plus flexible et plus facile à maintenir.
 
