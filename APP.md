@@ -14,8 +14,8 @@ Comme vu précédemment l'objectif de ce pattern est de :
 ### Structure du modèle
 Ce modèle de conception se compose de 3 rôles principaux : 
 * l'interface (ou classe abstraite) qui gère les opérations communes de la hiérarchie
-* les feuilles, objets simples (sans sous-compostant), qui implémentent les opérations de l'interface
-* les composites, objets complexes (avec sous-compostants ; eux-mêmes feuille ou composite), qui changent certaines méthodes pour les adapter au fait qu'ils aient des enfants (pour le parcours par exemple)
+* les feuilles, objets simples (sans sous-composants), qui implémentent les opérations de l'interface
+* les composites, objets complexes (avec sous-composants ; eux-mêmes feuille ou composite), qui changent certaines méthodes pour les adapter au fait qu'ils aient des enfants (pour le parcours par exemple)
 
 ### Avantages
 - Manipulation facile dans une hiérarchie complexe
