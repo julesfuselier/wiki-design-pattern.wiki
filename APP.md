@@ -47,63 +47,56 @@ public interface Personne {
 Ensuite nous avons besoin d'une implémentation de l'interface, la classe Individus. Si nous reprenons l'exemple de l'arbre, un individu en est une feuille. <br>
 Voici une implémentation de Individus : 
 ```java
-public class Famille implements Personne {
-    private Personne conjoint1;
-    private Personne conjoint2;
-    private List<Personne> enfants;
+public class Individu implements Personne {
+    private String nom;
+    private int age;
+    private String sexe;
 
-    public Famille(Personne conjoint1, Personne conjoint2) {
-        this.conjoint1 = conjoint1;
-        this.conjoint2 = conjoint2;
-        this.enfants = new ArrayList<>();
+    public Individu(String nom, int age, String sexe) {
+        this.nom = nom;
+        this.age = age;
+        this.sexe = sexe;
     }
 
     @Override
     public void afficher(int niveau) {
         String indentation = " ".repeat(niveau * 4);
-        System.out.println(indentation + "Famille:");
-        System.out.println(indentation + "  Conjoints:");
-        conjoint1.afficher(niveau + 2);
-        conjoint2.afficher(niveau + 2);
-        System.out.println(indentation + "  Enfants:");
-        for (Personne enfant : enfants) {
-            enfant.afficher(niveau + 2);
-        }
+        System.out.println(indentation + nom + ", " + age + " ans, " + sexe);
     }
 
     @Override
     public void ajouterEnfant(Personne enfant) {
-        enfants.add(enfant);
+        throw new UnsupportedOperationException("Impossible d'ajouter un enfant directement à un individu (feuille).");
     }
 
     @Override
     public void ajouterConjoint(Personne conjoint) {
-        throw new UnsupportedOperationException("Une famille ne peut pas ajouter de conjoint.");
+        throw new UnsupportedOperationException("Impossible d'ajouter un conjoint directement à un individu.");
     }
 
     @Override
     public List<Personne> getEnfants() {
-        return enfants;
+        return Collections.emptyList(); // Une feuille n'a pas d'enfants structurels dans ce modèle
     }
 
     @Override
     public Personne getConjoint() {
-        throw new UnsupportedOperationException("Une famille ne peut pas avoir un conjoint unique.");
+        return null; 
     }
 
     @Override
     public String getNom() {
-        return conjoint1.getNom() + " & " + conjoint2.getNom();
+        return this.nom;
     }
 
     @Override
     public int getAge() {
-        throw new UnsupportedOperationException("Une famille n'a pas un âge unique.");
+        return this.age;
     }
 
     @Override
     public String getSexe() {
-        throw new UnsupportedOperationException("Une famille n'a pas un sexe unique.");
+        return this.sexe;
     }
 }
 ```
