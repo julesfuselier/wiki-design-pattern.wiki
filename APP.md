@@ -44,7 +44,7 @@ public interface Personne {
 }
 ```
 
-Ensuite nous avons besoin d'une implémentation de l'interface, la classe Individus. Si nous reprenons l'exemple de l'arbre, un individus en est une feuille. <br>
+Ensuite nous avons besoin d'une implémentation de l'interface, la classe Individus. Si nous reprenons l'exemple de l'arbre, un individu en est une feuille. <br>
 Voici une implémentation de Individus : 
 ```java
 public class Famille implements Personne {
@@ -230,7 +230,7 @@ Il permet de créer un objet sans avoir à spécifier la classe exacte de l'obje
 
 
 ### Structure du modèle
-* Interface qui créer des objets de différentes classes sans leurs implémentation
+* Interface qui crée des objets de différentes classes sans leurs implémentation
 * Sous-classes qui implémentent 
 
 
