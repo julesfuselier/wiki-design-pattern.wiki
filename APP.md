@@ -215,86 +215,247 @@ Le modèle de conception Composite est une façon de résoudre les problèmes li
 
 ## Fabrique Abstraite
 ### Introduction
-Le modèle de conception **Fabrique Abstraite** permet de ne pas avoir à modifier tout votre code lorsque vous décider de changer la façon de créer un objet. Ce modèle de conception est utile lorsque :
-* La structure est indépendant de la création des objets qu'il utilise
-* La structure est capable de créer des objets d'une même famille (les sous-classes) 
+Le modèle de conception **Fabrique Abstraite** permet de créer des familles d’objets apparentés sans préciser leur classe concrète. Ce modèle de conception est utile lorsque :
+* Vous devez créer des familles de produits différents qui sont utilisés ensemble
+* Vous voulez que les objets d'une même famille soient compatibles 
 
-Il permet de créer un objet sans avoir à spécifier la classe exacte de l'objet. Pour cela, nous créons une interface (ou classe abstraite), et des sous-classes. L'interface définie une méthode de création qui est implémentée par les sous-classes pour créer des objets de différentes classes. Nous pouvons donc créer nos objets sans avoir à connaître l'implémentation.
+Il permet de créer un objet sans avoir à spécifier la classe exacte de l'objet. Pour cela, nous créons une interface (la fabrique abstraite) qui déclare des méthodes de création pour chaque type de produits. Nous créons également des fabriques concrètes qui implémentent les méthodes de créations pour créer des produits d'une famille (une fabrique concrète = une famille).
 
 
 ### Structure du modèle
-* Interface qui crée des objets de différentes classes sans leurs implémentation
-* Sous-classes qui implémentent 
+* Interfaces de produits abstraits qui déclarent les opérations communes à tous les produits d'un type
+* Produits concrets qui contiennent les différents implémentations des produits abstraits (regroupés par famille)
+* Interface de fabrique abstraite qui déclare les méthodes de création peu importe le type de produits
+* Fabriques concrètes qui implémentent les méthodes de créations pour produire des objets d'une famille 
+* Code principal qui utilise uniquement les interfaces abstraites (produits et fabrique)
 
 
 ### Avantages
-* Permet de travailler sur un objet en même temps qu'un autre développeur implémente l'objet
-* Permet de changer l'implémentation d'un objet sans avoir à modifier la création de cet objet
+* Garantit la compatibilité des produits d'une même famille 
+* Code de création centralisé 
+* Possibilité d'ajouter de nouvelles variantes sans changer le code déjà existant
 
 
 ### Exemple d'une implémentation en Java 
-Pour mieux comprendre ce modèle de conception, nous vous proposons l'implémentation d'une simple méthode (canHaveNaturalSatellite) retournant une String qui diffère selon la classe à laquelle appartient l'objet. <br>
-Pour cela, nous devons tout d'abord créer une interface (Celestial) qui contient la méthode sans l'implémenter : 
+Pour mieux comprendre ce modèle de conception, nous vous proposons l'implémentation d'un système utilisé par un magasin de meubles.Ils doivent créer des meubles (les vendre) comme des chaises, des sofas ou encore des tables basses tous dans différents styles comme moderne, victorien et art déco. Leur problème étant qu'ils doivent garantir aux clients qu'ils auront des meubles d'un même style (le client ne veut pas une chaise moderne avec un sofa victorien). <br>
+
+Pour cela, nous allons crée les interfaces de nos différents produits (chaise, sofa et table basse) :  
 ```java
-public interface Celestial {
-    String canHaveNaturalSatellite();
+public interface Chaise {
+    void sasseoir();
+    String getStyle();
+}
+
+public interface Sofa {
+    void sasseoir();
+    String getStyle();
+}
+
+public interface TableBasse {
+    void poserObjet();
+    String getStyle();
 }
 ```
 
-Ensuite, nous devons créer les classes qui implémentent l'interface (ici Planet, Star et ManMadeSatellite). Les classes implémentent l'interface d'une façon différente chacune : 
+Ensuite, nous devons créer les produits concrets en fonction de leur style (moderne, victorien et artdeco).
 ```java 
-public class Planet implements Celestial {
+#style moderne
+public class ChaiseModerne implements Chaise {
     @Override
-    public String canHaveNaturalSatellite() {
-        return "Une planete peut avoir des satellites naturels";
+    public void sasseoir() {
+        System.out.println("Vous êtes assis sur une chaise moderne.");
     }
-}
-
-public class Star implements Celestial {
-    @Override
-    public String canHaveNaturalSatellite() {
-        return "Une étoile peut avoir des satellites naturels";
-    }
-}
-
-public class ManMadeSatellite implements Celestial {
-    @Override
-    public String canHaveNaturalSatellite() {
-        return "Un satellite construit par l'homme a très peu de chance d'avoir des satellites naturels";
-    }
-}
-
-```
-
-Pour finir, la classe CelestialFactory crée une instance des 3 classes précédentes (en fonction d'une String passée en paramètre) : 
-```java
-public class CelestialFactory {
     
-    public static Celestial getCelestial(String type) {
-        if (Objects.isNull(type)) {
-            return null;
-        }
-        
-        return switch (type.toUpperCase()) {
-            case "PLANET" -> new Planet();
-            case "STAR" -> new Star();
-            case "SATELLITE", "MANMADESATELLITE" -> new ManMadeSatellite();
-            default -> null;
-        };
+    @Override
+    public String getStyle() {
+        return "Moderne";
+    }
+}
+
+public class SofaModerne implements Sofa {
+    @Override
+    public void sasseoir() {
+        System.out.println("Vous êtes assis sur un sofa moderne.");
+    }
+    
+    @Override
+    public String getStyle() {
+        return "Moderne";
+    }
+}
+
+public class TableBasseModerne implements TableBasse {
+    @Override
+    public void poserObjet() {
+        System.out.println("Vous posez un objet sur une table basse moderne.");
+    }
+    
+    @Override
+    public String getStyle() {
+        return "Moderne";
+    }
+}
+
+#style victorien
+public class ChaiseVictorienne implements Chaise {
+    @Override
+    public void sasseoir() {
+        System.out.println("Vous êtes assis sur une chaise victorienne.");
+    }
+    
+    @Override
+    public String getStyle() {
+        return "Victorien";
+    }
+}
+
+public class SofaVictorien implements Sofa {
+    @Override
+    public void sasseoir() {
+        System.out.println("Vous êtes assis sur un sofa victorien.");
+    }
+    
+    @Override
+    public String getStyle() {
+        return "Victorien";
+    }
+}
+
+public class TableBasseVictorienne implements TableBasse {
+    @Override
+    public void poserObjet() {
+        System.out.println("Vous posez un objet sur une table basse victorienne.");
+    }
+    
+    @Override
+    public String getStyle() {
+        return "Victorien";
+    }
+}
+#style art déco 
+public class ChaiseArtDeco implements Chaise {
+    @Override
+    public void sasseoir() {
+        System.out.println("Vous êtes assis sur une chaise Art Déco.");
+    }
+    
+    @Override
+    public String getStyle() {
+        return "Art Déco";
+    }
+}
+
+public class SofaArtDeco implements Sofa {
+    @Override
+    public void sasseoir() {
+        System.out.println("Vous êtes assis sur un sofa Art Déco.");
+    }
+    
+    @Override
+    public String getStyle() {
+        return "Art Déco";
+    }
+}
+
+public class TableBasseArtDeco implements TableBasse {
+    @Override
+    public void poserObjet() {
+        System.out.println("Vous posez un objet sur une table basse Art Déco.");
+    }
+    
+    @Override
+    public String getStyle() {
+        return "Art Déco";
     }
 }
 ```
 
-Ainsi, pour créer une instance d'une objet celeste (planet, star ou ManMadeSatellite) nous avons juste à appeler la méthode getCelestial() comme suit : 
+Nous devons maintenant l'interface de la fabrique abstraite (celle qui déclare les méthodes de créations pour chaque type de produits abstraits : 
+```java
+public interface FabriqueMeuble {
+    Chaise creerChaise();
+    Sofa creerSofa();
+    TableBasse creerTableBasse();
+}
+```
+
+Pour finir, nous créons les fabriques concrètes (une fabrique = une famille donc un style dans notre exemple). Une fabrique concrète implémente mes méthodes de création pour créer les produits de sa famille.
+En voici un exemple : 
 ```java 
-Celestial planet = CelestialFactory.getCelestial("PLANET");
-System.out.println(planet.canHaveNaturalSatellite());
+public class FabriqueMeubleModerne implements FabriqueMeuble {
+    @Override
+    public Chaise creerChaise() {
+        return new ChaiseModerne();
+    }
+    
+    @Override
+    public Sofa creerSofa() {
+        return new SofaModerne();
+    }
+    
+    @Override
+    public TableBasse creerTableBasse() {
+        return new TableBasseModerne();
+    }
+}
 
-Celestial star = CelestialFactory.getCelestial("STAR");
-System.out.println(star.canHaveNaturalSatellite());
+public class FabriqueMeubleVictorien implements FabriqueMeuble {
+    @Override
+    public Chaise creerChaise() {
+        return new ChaiseVictorienne();
+    }
+    
+    @Override
+    public Sofa creerSofa() {
+        return new SofaVictorien();
+    }
+    
+    @Override
+    public TableBasse creerTableBasse() {
+        return new TableBasseVictorienne();
+    }
+}
 
-Celestial manMadeSatellite = CelestialFactory.getCelestial("STARLINK");
-System.out.println(manMadeSatellite.canHaveNaturalSatellite());
+public class FabriqueMeubleArtDeco implements FabriqueMeuble {
+    @Override
+    public Chaise creerChaise() {
+        return new ChaiseArtDeco();
+    }
+    
+    @Override
+    public Sofa creerSofa() {
+        return new SofaArtDeco();
+    }
+    
+    @Override
+    public TableBasse creerTableBasse() {
+        return new TableBasseArtDeco();
+    }
+}
+```
+
+Ainsi, le code client ne travaille qu'avec les interfaces abstraites : 
+```java 
+public class MagasinMeubles {
+    private Chaise chaise;
+    private Sofa sofa;
+    private TableBasse tableBasse;
+    
+    public MagasinMeubles(FabriqueMeuble fabrique) {
+        chaise = fabrique.creerChaise();
+        sofa = fabrique.creerSofa();
+        tableBasse = fabrique.creerTableBasse();
+    }
+    
+    public void afficherMeubles() {
+        System.out.println("=== Collection de meubles ===");
+        System.out.println("Style : " + chaise.getStyle());
+        chaise.sasseoir();
+        sofa.sasseoir();
+        tableBasse.poserObjet();
+        System.out.println();
+    }
+}
 ```
 
 Cet exemple de code nous renverrait en console : 
