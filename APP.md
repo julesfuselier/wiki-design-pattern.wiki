@@ -16,6 +16,7 @@
   - [Avantages](#avantages-1)
   - [Exemple d'une implémentation en Java](#exemple-dune-implémentation-en-java-1)
   - [Conclusion](#conclusion-1)
+- [Sources](#Sources)
 
 ## Objet Composite
 ### Introduction 
@@ -46,75 +47,63 @@ Ce modèle de conception se compose de 3 rôles principaux :
 - Mise en oeuvre difficile
 
 ### Exemple d'une implémentation en Java 
-Pour mieux comprendre la hiérarchie, nous vous proposons l'implémentation d'une famille en Java. Dans cette hiérarchie, une famille (plusieurs individus) peut contenir des conjoints et des enfants. <br>
-Pour implémenter cela (avec notre modèle de conception) nous allons, tout d'abord, créer l'interface Personne qui gère les opérations communes entre Famille et Individus. <br>
-Voici une implémentation de Personne : 
+Pour mieux comprendre la hiérarchie, nous vous proposons l'implémentation d'une hiérarchie de fichiers. Dans cette hiérarchie, le système(l'arbre) contient des dossiers et des fichiers ; les dossiers (branches) peuvent en contenir d'autres ainsi que des fichiers ; et les fichiers (feuilles) ne contiennent rien. <br>
+Pour implémenter cela (avec notre modèle de conception) nous allons, tout d'abord, créer l'interface ComposantSysteme qui gère les opérations comme si nous ne savions pas si nous traitons un dossier ou un fichier. <br>
+Voici une implémentation de ComposantSysteme : 
 ```java
-public interface Personne {
-    void afficher(int niveau);
-    void ajouterEnfant(Personne enfant);
-    void ajouterConjoint(Personne conjoint);
-    List<Personne> getEnfants();
-    Personne getConjoint();
+public interface ComposantSysteme {
+    void afficher(String niveau);
+    void ajouterFichier(Fichier fichier);
+    void ajouterDossier(Dossier dossier);
+    List<ComposantSystem> getSousComposant();
     String getNom();
-    int getAge();
-    String getSexe();
+    int getTaille();
 }
 ```
 
-Ensuite nous avons besoin d'une implémentation de l'interface, la classe Individus. Si nous reprenons l'exemple de l'arbre, un individu en est une feuille. <br>
-Voici une implémentation de Individus : 
+Ensuite nous avons besoin d'une implémentation de l'interface, la classe Fichier. Si nous reprenons l'exemple de l'arbre, un fichier en est une feuille. <br>
+Voici une implémentation de Fichier : 
 ```java
-public class Individu implements Personne {
+public class Fichier implements ComposantSysteme {
     private String nom;
-    private int age;
-    private String sexe;
+    private int taille;
 
-    public Individu(String nom, int age, String sexe) {
+    public Fichier(String nom, int taille) {
         this.nom = nom;
-        this.age = age;
-        this.sexe = sexe;
+        this.taille = taille;
     }
-
-    @Override
-    public void afficher(int niveau) {
-        String indentation = " ".repeat(niveau * 4);
-        System.out.println(indentation + nom + ", " + age + " ans, " + sexe);
-    }
-
-    @Override
-    public void ajouterEnfant(Personne enfant) {
-        throw new UnsupportedOperationException("Impossible d'ajouter un enfant directement à un individu (feuille).");
-    }
-
-    @Override
-    public void ajouterConjoint(Personne conjoint) {
-        throw new UnsupportedOperationException("Impossible d'ajouter un conjoint directement à un individu.");
-    }
-
-    @Override
-    public List<Personne> getEnfants() {
-        return Collections.emptyList(); // Une feuille n'a pas d'enfants structurels dans ce modèle
-    }
-
-    @Override
-    public Personne getConjoint() {
-        return null; 
-    }
-
+    
     @Override
     public String getNom() {
         return this.nom;
     }
 
     @Override
-    public int getAge() {
-        return this.age;
+    public int getTaille() {
+        return this.taille;
+    }
+
+
+    @Override
+    public void afficher(String niveau) {
+        System.out.println(niveau + "Fichier" + nom + "( " + taille + "Ko)");
+    }
+
+    #lance une exception car un fichier est une feuille
+    @Override
+    public void ajouterFichier(Fichier fichier) {
+        throw new UnsupportedOperationException("Impossible d'ajouter un fichier directement à un fichier (feuille).");
+    }
+
+    #lance une exception car un fichier est une feuille
+    @Override
+    public void ajouterDossier(Dossier dossier) {
+        throw new UnsupportedOperationException("Impossible d'ajouter un dossier directement à un fichier.");
     }
 
     @Override
-    public String getSexe() {
-        return this.sexe;
+    public List<ComposantSysteme> getSousComposant() {
+        return Collections.emptyList();
     }
 }
 ```
@@ -388,7 +377,7 @@ public class TableBasseArtDeco implements TableBasse {
 }
 ```
 
-Nous devons maintenant l'interface de la fabrique abstraite (celle qui déclare les méthodes de créations pour chaque type de produits abstraits : 
+Nous devons maintenant ajouter l'interface de la fabrique abstraite (celle qui déclare les méthodes de créations pour chaque type de produits abstraits) : 
 ```java
 public interface FabriqueMeuble {
     Chaise creerChaise();
@@ -397,7 +386,7 @@ public interface FabriqueMeuble {
 }
 ```
 
-Pour finir, nous créons les fabriques concrètes (une fabrique = une famille donc un style dans notre exemple). Une fabrique concrète implémente mes méthodes de création pour créer les produits de sa famille.
+Pour finir, nous créons les fabriques concrètes (une fabrique = une famille donc un style dans notre exemple). Une fabrique concrète implémente les méthodes de création pour créer les produits de sa famille.
 En voici un exemple : 
 ```java 
 public class FabriqueMeubleModerne implements FabriqueMeuble {
@@ -503,5 +492,12 @@ Comme nous pouvons le voir, les clients ne reçoivent des produits que d'un styl
 
 ### Conclusion
 Ce design pattern nous permet de créer des familles d'objets liés tout en garantissant une cohérence entre elles. Le code client n'utilise que les interfaces abstraites ce qui nous permet de créer facilement une nouvelle famille sans avoir à tout modifier.
+
+
+### Sources
+[composite](https://www.sfeir.dev/back/les-design-patterns-structurels-composite/)
+[abstract factory 1](https://refactoring.guru/fr/design-patterns/abstract-factory)
+
+
 
 
