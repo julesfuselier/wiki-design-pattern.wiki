@@ -51,11 +51,13 @@ Pour mieux comprendre la hiérarchie, nous vous proposons l'implémentation d'un
 Pour implémenter cela (avec notre modèle de conception) nous allons, tout d'abord, créer l'interface ComposantSysteme qui gère les opérations comme si nous ne savions pas si nous traitons un dossier ou un fichier. <br>
 Voici une implémentation de ComposantSysteme : 
 ```java
+import java.util.List;
+
 public interface ComposantSysteme {
     void afficher(String niveau);
     void ajouterFichier(Fichier fichier);
     void ajouterDossier(Dossier dossier);
-    List<ComposantSystem> getSousComposant();
+    List<ComposantSysteme> getSousComposant();
     String getNom();
     int getTaille();
 }
@@ -64,6 +66,10 @@ public interface ComposantSysteme {
 Ensuite nous avons besoin d'une implémentation de l'interface, la classe Fichier. Si nous reprenons l'exemple de l'arbre, un fichier en est une feuille. <br>
 Voici une implémentation de Fichier : 
 ```java
+
+import java.util.Collections;
+import java.util.List;
+
 public class Fichier implements ComposantSysteme {
     private String nom;
     private int taille;
@@ -72,7 +78,7 @@ public class Fichier implements ComposantSysteme {
         this.nom = nom;
         this.taille = taille;
     }
-    
+
     @Override
     public String getNom() {
         return this.nom;
@@ -86,16 +92,16 @@ public class Fichier implements ComposantSysteme {
 
     @Override
     public void afficher(String niveau) {
-        System.out.println(niveau + "Fichier" + nom + "( " + taille + "Ko)");
+        System.out.println(niveau + "Fichier " + nom + "( " + taille + "Ko)");
     }
 
-    #lance une exception car un fichier est une feuille
+    //lance une exception car un fichier est une feuille
     @Override
     public void ajouterFichier(Fichier fichier) {
         throw new UnsupportedOperationException("Impossible d'ajouter un fichier directement à un fichier (feuille).");
     }
 
-    #lance une exception car un fichier est une feuille
+    //lance une exception car un fichier est une feuille
     @Override
     public void ajouterDossier(Dossier dossier) {
         throw new UnsupportedOperationException("Impossible d'ajouter un dossier directement à un fichier.");
@@ -106,14 +112,20 @@ public class Fichier implements ComposantSysteme {
         return Collections.emptyList();
     }
 }
+
 ```
 
 Pour finir, nous allons implémenter la classe Dossier (représentant la branche de notre exemple). Cette classe est une composite ; une famille peut contenir des fichiers et des dossiers. <br>
 Voici une implémentation possible de la classe Dossier : 
 ```java
-public class Dossier implements CompostantSysteme {
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class Dossier implements ComposantSysteme {
     private String nom;
-    private List<ComposantSystem> sousComposants;
+    private List<ComposantSysteme> sousComposants;
 
     public Dossier(String nom) {
         this.nom = nom;
@@ -125,11 +137,10 @@ public class Dossier implements CompostantSysteme {
         return nom;
     }
 
-
-    @Overrride
+    @Override
     public int getTaille(){
         int total = 0;
-        for (ComposantSystem composant : sousComposants) {
+        for (ComposantSysteme composant : sousComposants) {
             total += composant.getTaille();
         }
         return total;
@@ -137,8 +148,8 @@ public class Dossier implements CompostantSysteme {
 
     @Override
     public void afficher(String niveau) {
-        System.out.println(niveau + "Dossier" + nom + "/ (" + getTaille() + " Ko)");
-        for (ComposantSystem composant : sousComposants) {
+        System.out.println(niveau + "Dossier " + nom + "/ (" + getTaille() + " Ko)");
+        for (ComposantSysteme composant : sousComposants) {
             composant.afficher(niveau + "  ");
         }
     }
@@ -153,75 +164,77 @@ public class Dossier implements CompostantSysteme {
         sousComposants.add(dossier);
     }
 
-        @Override
-    public List<ComposantSystem> getSousComposant() {
+    @Override
+    public List<ComposantSysteme> getSousComposant() {
         return Collections.unmodifiableList(sousComposants);
     }
 
-    public void retirerComposant(ComposantSystem composant) {
+    public void retirerComposant(ComposantSysteme composant) {
         sousComposants.remove(composant);
     }
 
 }
+
 ```
 
 Une utilisation de cette hiérarchie pourrait être : <br>
 ```java
-public static void main(String[] args) {
+public class Main{
+    public static void main(String[] args) {
 
-    #Création des fichiers (feuilles)
-    Fichier fichier1 = new Fichier("readme.txt", 5);
-    Fichier fichier2 = new Fichier("photo.jpg", 250);
-    Fichier fichier3 = new Fichier("video.mp4", 1500);
-    Fichier fichier4 = new Fichier("Main.java", 30)
-    Fichier fichier5 = new Fichier("Utils.java", 20);
+        //Création des fichiers (feuilles)
+        Fichier fichier1 = new Fichier("readme.txt", 5);
+        Fichier fichier2 = new Fichier("photo.jpg", 250);
+        Fichier fichier3 = new Fichier("video.mp4", 1500);
+        Fichier fichier4 = new Fichier("Main.java", 30);
+        Fichier fichier5 = new Fichier("Utils.java", 20);
 
-    #Création des dossiers (branches)
-    Dossier dossierDocuments = new Dossier("Documents");
-    dossierDocuments.ajouterFichier(fichier1);
-        
-    Dossier dossierImages = new Dossier("Images");
-    dossierImages.ajouterFichier(fichier2);
-        
-    Dossier dossierVideos = new Dossier("Videos");
-    dossierVideos.ajouterFichier(fichier3);
+        //Création des dossiers (branches)
+        Dossier dossierDocuments = new Dossier("Documents");
+        dossierDocuments.ajouterFichier(fichier1);
+
+        Dossier dossierImages = new Dossier("Images");
+        dossierImages.ajouterFichier(fichier2);
+
+        Dossier dossierVideos = new Dossier("Videos");
+        dossierVideos.ajouterFichier(fichier3);
 
 
-    #Mise des fichier dans des dossiers
-    Dossier dossierProjets = new Dossier("Projets");
-    Dossier dossierProjetJava = new Dossier("ProjetJava");
-    dossierProjetJava.ajouterFichier(fichier4);
-    dossierProjetJava.ajouterFichier(fichier5);
-    dossierProjets.ajouterDossier(dossierProjetJava);
-    dossierDocuments.ajouterDossier(dossierProjets);
+        //Mise des fichier dans des dossiers
+        Dossier dossierProjets = new Dossier("Projets");
+        Dossier dossierProjetJava = new Dossier("ProjetJava");
+        dossierProjetJava.ajouterFichier(fichier4);
+        dossierProjetJava.ajouterFichier(fichier5);
+        dossierProjets.ajouterDossier(dossierProjetJava);
+        dossierDocuments.ajouterDossier(dossierProjets);
 
-    #Création du dossier racine 
-    Dossier racine = new Dossier("MonOrdinateur");
-    racine.ajouterDossier(dossierDocuments);
-    racine.ajouterDossier(dossierImages);
-    racine.ajouterDossier(dossierVideos);
+        //Création du dossier racine
+        Dossier racine = new Dossier("MonOrdinateur");
+        racine.ajouterDossier(dossierDocuments);
+        racine.ajouterDossier(dossierImages);
+        racine.ajouterDossier(dossierVideos);
 
-    racine.afficher("");
+        racine.afficher("");
+
+    }
 
 }
 ```
-Nous créons ici une Famille ayant 3 générations ; les grands-parents (philippe et isabelle), les enfants (erwan et amelie) et les petits-enfants (alan, katell et mathys). <br>
+
 La sortie de ce programme donne : 
 ```
-Arbre généalogique des grands-parents: 
-Famille:
-  Conjoints:
-        Philippe, 62 ans, Homme
-        Isabelle, 57 ans, Femme
-  Enfants:
-        Famille:
-          Conjoints:
-                Erwan, 33 ans, Homme
-                Amélie, 34 ans, Femme
-          Enfants:
-                Mathys, 5 ans, Homme
-        Alan, 30 ans, Homme
-        Katell, 27 ans, Femme
+Dossier MonOrdinateur/ (1805 Ko)
+  Dossier Documents/ (55 Ko)
+    Fichier readme.txt( 5Ko)
+    Dossier Projets/ (50 Ko)
+      Dossier ProjetJava/ (50 Ko)
+        Fichier Main.java( 30Ko)
+        Fichier Utils.java( 20Ko)
+  Dossier Images/ (250 Ko)
+    Fichier photo.jpg( 250Ko)
+  Dossier Videos/ (1500 Ko)
+    Fichier video.mp4( 1500Ko)
+
 ```
 
 ### Conclusion 
