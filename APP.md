@@ -544,9 +544,15 @@ Comme nous pouvons le voir, les clients ne reçoivent des produits que d'un styl
 Ce design pattern nous permet de créer des familles d'objets liés tout en garantissant une cohérence entre elles. Le code client n'utilise que les interfaces abstraites ce qui nous permet de créer facilement une nouvelle famille sans avoir à tout modifier.
 A ne pas confondre avec le design pattern **Simple Factory**.
 Voici les différences entre les deux : <br>
-| Column 1 | Column 2 | Column 3 |
-|:-------- |:--------:| --------:|
-| Left     | Center   | Right    |
+| | Simple Factory | Abstract Factory |
+|---|:-------------- |:-----------------|
+|Nombre de classe |une seule factory |Autant qu'il y a de familles |
+| Flexibilité | Faible | Elevée |
+| Pour ajouter un nouvel objet | Modification de la factory | Ajout d'une factory |
+| Cohérence entre les objets| Non garantie | Garantie |
+| Cas d'utilisation | Créations simples d'objets | Système avec plusieurs familles d'objets |
+
+Dans l'exemple d'utilisation ci-dessus nous devons utiliser le **Abstract Factory** puisque nous avons plusieurs familles d'objets. On aurait pu utiliser le **Simple Factory** si nous avions juste des chaises, des sofas et des tables basses sans style.
 
 
 
