@@ -253,6 +253,8 @@ Il permet de créer un objet sans avoir à spécifier la classe exacte de l'obje
 ### Exemple d'une implémentation en Java 
 Pour mieux comprendre ce modèle de conception, nous vous proposons l'implémentation d'un système utilisé par un magasin de meubles.Ils doivent créer des meubles (les vendre) comme des chaises, des sofas ou encore des tables basses tous dans différents styles comme moderne, victorien et art déco. Leur problème étant qu'ils doivent garantir aux clients qu'ils auront des meubles d'un même style (le client ne veut pas une chaise moderne avec un sofa victorien). <br>
 
+![FabriqueAbstraite](https://raw.githubusercontent.com/julesfuselier/wiki-design-pattern/main/FabriqueAbstraite.jpg)
+
 Pour cela, nous allons crée les interfaces de nos différents produits (chaise, sofa et table basse) :  
 ```java
 public interface Chaise {
@@ -496,8 +498,6 @@ Vous êtes assis sur un sofa Art Déco.
 Vous posez un objet sur une table basse Art Déco.
 ```
 Comme nous pouvons le voir, les clients ne reçoivent des produits que d'un style et pas des mélanges.
-
-![FabriqueAbstraite](https://raw.githubusercontent.com/julesfuselier/wiki-design-pattern/main/FabriqueAbstraite.jpg)
 
 ### Conclusion
 Ce design pattern nous permet de créer des familles d'objets liés tout en garantissant une cohérence entre elles. Le code client n'utilise que les interfaces abstraites ce qui nous permet de créer facilement une nouvelle famille sans avoir à tout modifier.
