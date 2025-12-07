@@ -34,7 +34,7 @@ Comme vu précédemment l'objectif de ce pattern est de :
 Ce modèle de conception se compose de 3 rôles principaux : 
 * l'interface (ou classe abstraite) qui gère les opérations communes de la hiérarchie
 * les feuilles, objets simples (sans sous-composants), qui implémentent les opérations de l'interface
-* les composites, objets complexes (avec sous-composants ; eux-mêmes feuille ou composite), qui changent certaines méthodes pour les adapter au fait qu'ils aient des enfants (pour le parcours par exemple)
+* les composites, objets complexes (avec sous-composants ; eux-mêmes feuille ou composite), qui changent certaines méthodes pour les adapter au fait qu'ils aient des sous-compostants (pour le parcours par exemple)
 
 ### Avantages
 - Manipulation facile dans une hiérarchie complexe
@@ -47,7 +47,7 @@ Ce modèle de conception se compose de 3 rôles principaux :
 - Mise en oeuvre difficile
 
 ### Exemple d'une implémentation en Java 
-Pour mieux comprendre la hiérarchie, nous vous proposons l'implémentation d'une hiérarchie de fichiers. Dans cette hiérarchie, le système(l'arbre) contient des dossiers et des fichiers ; les dossiers (branches) peuvent en contenir d'autres ainsi que des fichiers ; et les fichiers (feuilles) ne contiennent rien. <br>
+Pour mieux comprendre la hiérarchie, nous vous proposons l'implémentation d'une hiérarchie de fichiers. Dans cette hiérarchie, le système (l'arbre) contient des dossiers et des fichiers ; les dossiers (branches) peuvent en contenir d'autres ainsi que des fichiers ; et les fichiers (feuilles) ne contiennent rien. <br>
 Pour implémenter cela (avec notre modèle de conception) nous allons, tout d'abord, créer l'interface ComposantSysteme qui gère les opérations comme si nous ne savions pas si nous traitons un dossier ou un fichier. <br>
 Voici une implémentation de ComposantSysteme : 
 
@@ -118,7 +118,7 @@ public class Fichier implements ComposantSysteme {
 
 ```
 
-Pour finir, nous allons implémenter la classe Dossier (représentant la branche de notre exemple). Cette classe est une composite ; une famille peut contenir des fichiers et des dossiers. <br>
+Pour finir, nous allons implémenter la classe Dossier (représentant la branche de notre exemple). Cette classe est une composite ; un dossier peut contenir des fichiers et des dossiers. <br>
 Voici une implémentation possible de la classe Dossier : 
 ```java
 
@@ -267,7 +267,7 @@ Il permet de créer un objet sans avoir à spécifier la classe exacte de l'obje
 
 
 ### Exemple d'une implémentation en Java 
-Pour mieux comprendre ce modèle de conception, nous vous proposons l'implémentation d'un système utilisé par un magasin de meubles.Ils doivent créer des meubles (les vendre) comme des chaises, des sofas ou encore des tables basses tous dans différents styles comme moderne, victorien et art déco. Leur problème étant qu'ils doivent garantir aux clients qu'ils auront des meubles d'un même style (le client ne veut pas une chaise moderne avec un sofa victorien). <br>
+Pour mieux comprendre ce modèle de conception, nous vous proposons l'implémentation d'un système utilisé par un magasin de meubles. Ils doivent créer des meubles comme des chaises, des sofas ou encore des tables basses tous dans différents styles comme moderne, victorien et art déco. Leur problème étant qu'ils doivent garantir aux clients qu'ils auront des meubles d'un même style (le client ne veut pas une chaise moderne avec un sofa victorien). <br>
 
 ![FabriqueAbstraite](https://raw.githubusercontent.com/julesfuselier/wiki-design-pattern/main/FabriqueAbstraite.jpg)
 
@@ -553,8 +553,6 @@ Voici les différences entre les deux : <br>
 | Cas d'utilisation | Créations simples d'objets | Système avec plusieurs familles d'objets |
 
 Dans l'exemple d'utilisation ci-dessus nous devons utiliser le **Abstract Factory** puisque nous avons plusieurs familles d'objets. On aurait pu utiliser le **Simple Factory** si nous avions juste des chaises, des sofas et des tables basses sans style.
-
-
 
 
 ### Sources
