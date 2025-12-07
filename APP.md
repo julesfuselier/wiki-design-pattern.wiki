@@ -495,8 +495,8 @@ Ce design pattern nous permet de créer des familles d'objets liés tout en gara
 
 
 ### Sources
-[composite](https://www.sfeir.dev/back/les-design-patterns-structurels-composite/)
-[abstract factory 1](https://refactoring.guru/fr/design-patterns/abstract-factory)
+* [composite](https://www.sfeir.dev/back/les-design-patterns-structurels-composite/)
+* [abstract factory 1](https://refactoring.guru/fr/design-patterns/abstract-factory)
 
 
 
