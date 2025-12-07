@@ -288,7 +288,7 @@ public interface TableBasse {
 
 Ensuite, nous devons créer les produits concrets en fonction de leur style (moderne, victorien et artdeco).
 ```java 
-#style moderne
+//style moderne
 public class ChaiseModerne implements Chaise {
     @Override
     public void sasseoir() {
@@ -325,7 +325,7 @@ public class TableBasseModerne implements TableBasse {
     }
 }
 
-#style victorien
+//style victorien
 public class ChaiseVictorienne implements Chaise {
     @Override
     public void sasseoir() {
@@ -361,7 +361,7 @@ public class TableBasseVictorienne implements TableBasse {
         return "Victorien";
     }
 }
-#style art déco 
+//style art déco 
 public class ChaiseArtDeco implements Chaise {
     @Override
     public void sasseoir() {
@@ -487,6 +487,31 @@ public class MagasinMeubles {
 }
 ```
 
+Le Main de ce code pourrait être : 
+```java
+public class Main {
+    public static void main(String[] args) {
+        // Client 1 - Style Moderne
+        System.out.println("CLIENT 1 - Style Moderne");
+        FabriqueMeuble fabriqueModerne = new FabriqueMeubleModerne();
+        MagasinMeubles magasin1 = new MagasinMeubles(fabriqueModerne);
+        magasin1.afficherMeubles();
+
+        // Client 2 - Style Victorien
+        System.out.println("CLIENT 2 - Style Victorien");
+        FabriqueMeuble fabriqueVictorien = new FabriqueMeubleVictorien();
+        MagasinMeubles magasin2 = new MagasinMeubles(fabriqueVictorien);
+        magasin2.afficherMeubles();
+
+        // Client 3 - Style Art Déco
+        System.out.println("CLIENT 3 - Style Art Déco");
+        FabriqueMeuble fabriqueArtDeco = new FabriqueMeubleArtDeco();
+        MagasinMeubles magasin3 = new MagasinMeubles(fabriqueArtDeco);
+        magasin3.afficherMeubles();
+    }
+}
+```
+
 Cet exemple de code nous renverrait en console : 
 ```
 CLIENT 1 - Style Moderne
@@ -514,6 +539,13 @@ Comme nous pouvons le voir, les clients ne reçoivent des produits que d'un styl
 
 ### Conclusion
 Ce design pattern nous permet de créer des familles d'objets liés tout en garantissant une cohérence entre elles. Le code client n'utilise que les interfaces abstraites ce qui nous permet de créer facilement une nouvelle famille sans avoir à tout modifier.
+A ne pas confondre avec le design pattern **Simple Factory**.
+Voici les différences entre les deux : <br>
+| Column 1 | Column 2 | Column 3 |
+|:-------- |:--------:| --------:|
+| Left     | Center   | Right    |
+
+
 
 
 ### Sources
