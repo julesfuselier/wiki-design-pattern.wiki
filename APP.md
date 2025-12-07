@@ -497,6 +497,8 @@ Vous posez un objet sur une table basse Art Déco.
 ```
 Comme nous pouvons le voir, les clients ne reçoivent des produits que d'un style et pas des mélanges.
 
+![Octocat](https://raw.githubusercontent.com/julesfuselier/wiki-design-pattern/blob/main/FabriqueAbstraite.jpg)
+
 ### Conclusion
 Ce design pattern nous permet de créer des familles d'objets liés tout en garantissant une cohérence entre elles. Le code client n'utilise que les interfaces abstraites ce qui nous permet de créer facilement une nouvelle famille sans avoir à tout modifier.
 
