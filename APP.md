@@ -1,4 +1,22 @@
+
 # Présentation des modèles de conception
+
+### Sommaire 
+- [Objet Composite](#objet-composite)
+  - [Introduction](#introduction)
+  - [Objectifs du modèle](#objectifs-du-modèle)
+  - [Structure du modèle](#structure-du-modèle)
+  - [Avantages](#avantages)
+  - [Inconvénients](#inconvénients)
+  - [Exemple d'une implémentation en Java](#exemple-dune-implémentation-en-java)
+  - [Conclusion](#conclusion)
+- [Fabrique Abstraite](#fabrique-abstraite)
+  - [Introduction](#introduction-1)
+  - [Structure du modèle](#structure-du-modèle-1)
+  - [Avantages](#avantages-1)
+  - [Exemple d'une implémentation en Java](#exemple-dune-implémentation-en-java-1)
+  - [Conclusion](#conclusion-1)
+
 ## Objet Composite
 ### Introduction 
 Le modèle de conception **Composite** permet de manipuler de la même manière les objets simples que les objets composés. Nous créons donc une structure d'objets facile à comprendre réduisant ainsi le risque d'erreur du code. <br>
@@ -460,11 +478,30 @@ public class MagasinMeubles {
 
 Cet exemple de code nous renverrait en console : 
 ```
-Une planete peut avoir des satellites naturels
-Une étoile peut avoir des satellites naturels
-Un satellite construit par l'homme a très peu de chance d'avoir des satellites naturels
+CLIENT 1 - Style Moderne
+=== Collection de meubles ===
+Style : Moderne
+Vous êtes assis sur une chaise moderne.
+Vous êtes assis sur un sofa moderne.
+Vous posez un objet sur une table basse moderne.
+
+CLIENT 2 - Style Victorien
+=== Collection de meubles ===
+Style : Victorien
+Vous êtes assis sur une chaise victorienne.
+Vous êtes assis sur un sofa victorien.
+Vous posez un objet sur une table basse victorienne.
+
+CLIENT 3 - Style Art Déco
+=== Collection de meubles ===
+Style : Art Déco
+Vous êtes assis sur une chaise Art Déco.
+Vous êtes assis sur un sofa Art Déco.
+Vous posez un objet sur une table basse Art Déco.
 ```
+Comme nous pouvons le voir, les clients ne reçoivent des produits que d'un style et pas des mélanges.
 
 ### Conclusion
-Ce design pattern nous permet de créer des objets en fonction de la situation, sans avoir à connaître à l'avance la classe de l'objet. Cela rend notre code plus flexible et plus facile à maintenir.
+Ce design pattern nous permet de créer des familles d'objets liés tout en garantissant une cohérence entre elles. Le code client n'utilise que les interfaces abstraites ce qui nous permet de créer facilement une nouvelle famille sans avoir à tout modifier.
+
 
