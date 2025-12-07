@@ -108,93 +108,100 @@ public class Fichier implements ComposantSysteme {
 }
 ```
 
-Pour finir, nous allons implémenter la classe Famille (représentant la branche de notre exemple). Cette classe est une composite ; une famille contient des individus (les conjoints et enfants). <br>
-Voici une implémentation possible de la classe Famille : 
+Pour finir, nous allons implémenter la classe Dossier (représentant la branche de notre exemple). Cette classe est une composite ; une famille peut contenir des fichiers et des dossiers. <br>
+Voici une implémentation possible de la classe Dossier : 
 ```java
-public class Famille implements Personne {
-    private Personne conjoint1;
-    private Personne conjoint2;
-    private List<Personne> enfants;
+public class Dossier implements CompostantSysteme {
+    private String nom;
+    private List<ComposantSystem> sousComposants;
 
-    public Famille(Personne conjoint1, Personne conjoint2) {
-        this.conjoint1 = conjoint1;
-        this.conjoint2 = conjoint2;
-        this.enfants = new ArrayList<>();
+    public Dossier(String nom) {
+        this.nom = nom;
+        this.sousComposants = new ArrayList<>();
     }
 
     @Override
-    public void afficher(int niveau) {
-        String indentation = " ".repeat(niveau * 4);
-        System.out.println(indentation + "Famille:");
-        System.out.println(indentation + "  Conjoints:");
-        conjoint1.afficher(niveau + 2);
-        conjoint2.afficher(niveau + 2);
-        System.out.println(indentation + "  Enfants:");
-        for (Personne enfant : enfants) {
-            enfant.afficher(niveau + 2);
+    public String getNom(){
+        return nom;
+    }
+
+
+    @Overrride
+    public int getTaille(){
+        int total = 0;
+        for (ComposantSystem composant : sousComposants) {
+            total += composant.getTaille();
+        }
+        return total;
+    }
+
+    @Override
+    public void afficher(String niveau) {
+        System.out.println(niveau + "Dossier" + nom + "/ (" + getTaille() + " Ko)");
+        for (ComposantSystem composant : sousComposants) {
+            composant.afficher(niveau + "  ");
         }
     }
 
     @Override
-    public void ajouterEnfant(Personne enfant) {
-        enfants.add(enfant);
+    public void ajouterFichier(Fichier fichier) {
+        sousComposants.add(fichier);
     }
 
     @Override
-    public void ajouterConjoint(Personne conjoint) {
-        throw new UnsupportedOperationException("Une famille ne peut pas ajouter de conjoint.");
+    public void ajouterDossier(Dossier dossier) {
+        sousComposants.add(dossier);
     }
 
-    @Override
-    public List<Personne> getEnfants() {
-        return enfants;
+        @Override
+    public List<ComposantSystem> getSousComposant() {
+        return Collections.unmodifiableList(sousComposants);
     }
 
-    @Override
-    public Personne getConjoint() {
-        throw new UnsupportedOperationException("Une famille ne peut pas avoir un conjoint unique.");
+    public void retirerComposant(ComposantSystem composant) {
+        sousComposants.remove(composant);
     }
 
-    @Override
-    public String getNom() {
-        return conjoint1.getNom() + " & " + conjoint2.getNom();
-    }
-
-    @Override
-    public int getAge() {
-        throw new UnsupportedOperationException("Une famille n'a pas un âge unique.");
-    }
-
-    @Override
-    public String getSexe() {
-        throw new UnsupportedOperationException("Une famille n'a pas un sexe unique.");
-    }
 }
 ```
 
 Une utilisation de cette hiérarchie pourrait être : <br>
 ```java
 public static void main(String[] args) {
-    Personne philippe = new Individu("Philippe", 62, "Homme");
-    Personne isabelle = new Individu("Isabelle", 57, "Femme");
-    Famille grandsParents = new Famille(philippe, isabelle);
 
-    Personne erwan = new Individu("Erwan", 33, "Homme");
-    Personne amelie = new Individu("Amélie", 34, "Femme");
-    Famille familleParent1 = new Famille(erwan, amelie);
+    #Création des fichiers (feuilles)
+    Fichier fichier1 = new Fichier("readme.txt", 5);
+    Fichier fichier2 = new Fichier("photo.jpg", 250);
+    Fichier fichier3 = new Fichier("video.mp4", 1500);
+    Fichier fichier4 = new Fichier("Main.java", 30)
+    Fichier fichier5 = new Fichier("Utils.java", 20);
 
-    Personne alan = new Individu("Alan", 30, "Homme");
-    Personne katell = new Individu("Katell", 27, "Femme");
-    Personne mathys = new Individu("Mathys", 5, "Homme");
+    #Création des dossiers (branches)
+    Dossier dossierDocuments = new Dossier("Documents");
+    dossierDocuments.ajouterFichier(fichier1);
+        
+    Dossier dossierImages = new Dossier("Images");
+    dossierImages.ajouterFichier(fichier2);
+        
+    Dossier dossierVideos = new Dossier("Videos");
+    dossierVideos.ajouterFichier(fichier3);
 
 
-    familleParent1.ajouterEnfant(mathys);
-    grandsParents.ajouterEnfant(familleParent1);
-    grandsParents.ajouterEnfant(alan);
-    grandsParents.ajouterEnfant(katell);
+    #Mise des fichier dans des dossiers
+    Dossier dossierProjets = new Dossier("Projets");
+    Dossier dossierProjetJava = new Dossier("ProjetJava");
+    dossierProjetJava.ajouterFichier(fichier4);
+    dossierProjetJava.ajouterFichier(fichier5);
+    dossierProjets.ajouterDossier(dossierProjetJava);
+    dossierDocuments.ajouterDossier(dossierProjets);
 
-    System.out.println("Arbre généalogique des grands-parents:");
-    grandsParents.afficher(0);
+    #Création du dossier racine 
+    Dossier racine = new Dossier("MonOrdinateur");
+    racine.ajouterDossier(dossierDocuments);
+    racine.ajouterDossier(dossierImages);
+    racine.ajouterDossier(dossierVideos);
+
+    racine.afficher("");
 
 }
 ```
