@@ -50,6 +50,9 @@ Ce modèle de conception se compose de 3 rôles principaux :
 Pour mieux comprendre la hiérarchie, nous vous proposons l'implémentation d'une hiérarchie de fichiers. Dans cette hiérarchie, le système(l'arbre) contient des dossiers et des fichiers ; les dossiers (branches) peuvent en contenir d'autres ainsi que des fichiers ; et les fichiers (feuilles) ne contiennent rien. <br>
 Pour implémenter cela (avec notre modèle de conception) nous allons, tout d'abord, créer l'interface ComposantSysteme qui gère les opérations comme si nous ne savions pas si nous traitons un dossier ou un fichier. <br>
 Voici une implémentation de ComposantSysteme : 
+
+![ObjetComposite](https://raw.githubusercontent.com/julesfuselier/wiki-design-pattern/main/ObjetComposite.jpg)
+
 ```java
 import java.util.List;
 
